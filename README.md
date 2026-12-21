@@ -2,7 +2,7 @@
 
 Sistema interno para uma agência de social media que atende restaurantes. Ele organiza **clientes**, **conteúdos** (kanban, tabela, calendário e agendamentos), a **fila de edição** de vídeo e as **captações** (as visitas de gravação), com notificações, tarefas e trilha de auditoria.
 
-Este projeto foi desenvolvido para uma empresa real, uma agência de conteúdo para restaurantes. O nome "Lumen Studio" é fictício: troquei o nome e a marca da empresa para preservar a identidade dela, e todos os dados que aparecem aqui (clientes, pessoas, temas e datas) foram inventados para a demonstração. A arquitetura e as funcionalidades são as do sistema de verdade.
+Este projeto foi desenvolvido para uma empresa real, uma agência de conteúdo. O nome "Lumen Studio" é fictício: troquei o nome e a marca da empresa para preservar a identidade dela, e todos os dados que aparecem aqui (clientes, pessoas, temas e datas) foram inventados para a demonstração. A arquitetura e as funcionalidades são as do sistema de verdade.
 
 ![Dashboard](docs/prints/dashboard.png)
 

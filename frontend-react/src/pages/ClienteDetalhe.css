@@ -1,0 +1,751 @@
+/* Migrado de frontend/src/pages/cliente-diegos-pizzaria.html */
+.client-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.client-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f97362, #ef4444);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.client-header-text h2 {
+  margin: 0 0 3px;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.badge-alimento {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #1c1c22;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.client-header-text p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.client-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-secondary:hover {
+  border-color: #3a3a44;
+}
+
+.tabs-row {
+  display: flex;
+  gap: 26px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.tab-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: inherit;
+}
+.tab-link.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--purple);
+  font-weight: 600;
+}
+
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.month-nav {
+  /* largura fixa: o nome do mês muda de tamanho, mas as setas ficam sempre no mesmo lugar */
+  display: inline-grid;
+  grid-template-columns: 28px 170px 28px;
+  justify-items: center;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.month-nav button {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.month-nav button:hover {
+  color: var(--text-primary);
+}
+
+.legend-inline {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+.legend-inline .item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-inline .swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.calendar {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cal-head-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #101014;
+}
+.cal-head-row div {
+  padding: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: left;
+  letter-spacing: 0.03em;
+  border-right: 1px solid var(--border);
+}
+.cal-head-row div:last-child {
+  border-right: none;
+}
+
+.cal-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.cal-cell {
+  min-height: 78px;
+  border-right: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  padding: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  position: relative;
+}
+.cal-cell:nth-child(7n) {
+  border-right: none;
+}
+
+.cal-cell[draggable="true"] {
+  cursor: grab;
+}
+.cal-cell.dragging {
+  opacity: 0.4;
+}
+.cal-cell.drop-target {
+  background: rgba(255, 255, 255, 0.06);
+  outline: 2px dashed var(--text-secondary);
+  outline-offset: -2px;
+}
+.cal-cell .day-num {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.cal-cell:hover .day-edit-button {
+  opacity: 1;
+}
+.day-edit-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.day-edit-button:hover {
+  transform: translateY(0);
+}
+.tag {
+  display: inline-block;
+  font-size: 10.5px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+  max-width: 100%;
+}
+.tag-label {
+  /* Nome do conteúdo no calendário: legível e com até 2 linhas; o resto vira
+     "…" e o nome completo aparece ao passar o mouse (atributo title). */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  margin-bottom: 5px;
+  padding-right: 22px; /* não passar por baixo do botão de editar */
+}
+.tag-rascunho {
+  background: #26262c;
+  color: #a1a1aa;
+}
+.tag-em_aprovacao {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+.tag-ajuste {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+}
+.tag-aprovado {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+.tag-programado {
+  background: rgba(139, 92, 246, 0.15);
+  color: #c4b5fd;
+}
+.schedule-inline-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.schedule-inline-edit input,
+.schedule-inline-edit select {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 11px;
+  padding: 5px 6px;
+  font-family: inherit;
+}
+.schedule-inline-edit select {
+  max-width: 100%;
+}
+
+.modal-box-small {
+  max-width: 560px;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.info-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.info-card h4 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.info-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+.info-card .meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.add-info-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.add-info-form input,
+.add-info-form textarea {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  font-family: inherit;
+}
+.add-info-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.captacao-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+}
+.captacao-row .data {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.captacao-row .meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.captacao-bloco .captacao-row { margin-bottom: 0; }
+.captacao-bloco { margin-bottom: 10px; }
+.captacao-acoes { display: flex; align-items: center; gap: 12px; }
+.btn-olho {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 9px;
+  cursor: pointer;
+  color: #fff;
+  display: inline-flex;
+  line-height: 1;
+}
+.btn-olho[aria-expanded="true"] { background: var(--card-bg); border-color: var(--text-muted); }
+.captacao-videos {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 6px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.captacao-videos li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.captacao-videos li + li { border-top: 1px solid var(--border); }
+.btn-add-conteudo {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: inherit;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-add-conteudo:disabled { opacity: .6; cursor: default; }
+
+/* Filtro de tipo de conteúdo (Formato) na agenda do cliente */
+.formato-filtro {
+  background: var(--card-bg, #131317);
+  border: 1px solid var(--border, #232329);
+  color: var(--text-primary, #f2f2f4);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+/* Duas tags lado a lado no card do dia: status + tipo de conteúdo */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tag-formato {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary, #8b8b93);
+}
+
+/* Cada conteúdo individual dentro de uma célula */
+.day-content {
+  position: relative;
+  padding: 6px;
+  margin-top: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: grab;
+}
+.day-content:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.day-content.dragging {
+  opacity: 0.4;
+}
+.day-content .day-edit-button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 11px;
+}
+.day-content:hover .day-edit-button {
+  opacity: 1;
+}
+/* Cabeçalho da página do cliente (classes próprias: .client-avatar e outras
+   também existem em Clientes.css/FilaEdicao.css e brigavam entre si). */
+.cliente-topo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+  padding: 20px 22px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  flex-wrap: wrap;
+}
+.cliente-topo-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #f97362, #ef4444);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.cliente-topo-texto {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cliente-topo-rotulo {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.cliente-topo h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.cliente-topo-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.cliente-topo-chip {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #1c1c22;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.cliente-topo-info {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.cliente-topo-info::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--text-muted);
+}
+.cliente-topo-acoes {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Modais de conteúdo: campos mais próximos (os chips deixaram o modal mais alto) */
+.modal-box-small .form-field {
+  margin-bottom: 14px;
+}
+
+/* Informações Importantes: editar/apagar no card */
+.info-card-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.info-botoes {
+  display: flex;
+  gap: 6px;
+  opacity: 0.6;
+}
+.info-card:hover .info-botoes,
+.info-botoes:focus-within {
+  opacity: 1;
+}
+.info-botoes .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+.info-card-editando {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.info-card-editando input,
+.info-card-editando textarea {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+}
+.info-card-editando textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.info-acoes,
+.info-confirmar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.info-confirmar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.info-confirmar span {
+  margin-right: auto;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.info-erro {
+  font-size: 12px;
+  color: #f87171;
+}
+
+/* Aba Relatório (components/RelatorioCliente.jsx) */
+.rel-topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.rel-nota {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.rel-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.rel-kpi {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rel-kpi strong {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.rel-kpi-rotulo {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.rel-kpi-extra {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.rel-kpi-alerta {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+.rel-kpi-alerta .rel-kpi-rotulo {
+  color: #f87171;
+}
+.rel-graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.rel-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.rel-card h4,
+.rel-secao {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.rel-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rel-linha {
+  display: grid;
+  grid-template-columns: 120px 1fr 72px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  border-radius: 6px;
+}
+.rel-linha:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.rel-rotulo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary);
+}
+.rel-ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.rel-trilho {
+  height: 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+.rel-barra {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: #a1a1aa;
+}
+.rel-valor {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.rel-valor small {
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* Celular: o calendário mantém 7 colunas legíveis e rola de lado dentro da própria caixa */
+@media (max-width: 700px) {
+  .calendar { overflow-x: auto; }
+  .cal-head-row,
+  .cal-body { min-width: 640px; }
+}
+
+.btn-no-conteudo { color: var(--green-soft); }
+.captacao-sem-data { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }

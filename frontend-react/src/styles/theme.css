@@ -1,0 +1,334 @@
+/*
+  Tokens de design centralizados — migrados do protótipo HTML e alinhados
+  ao Figma (fonte de verdade visual). Antes cada página HTML tinha esse
+  bloco :root duplicado; agora existe em um só lugar.
+
+  Cor de acento oficial (Figma): cinza #989898. Se você tiver contato com
+  versões antigas em roxo (#8b5cf6), isso já foi substituído.
+*/
+
+/* Manrope servida pelo próprio projeto (public/fonts, licença OFL) em vez do
+   Google Fonts: carrega mesmo com bloqueador, rede ruim ou sem internet.
+   Arquivos variáveis (pesos 400 a 800), só os alfabetos usados em português. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #0a0a0d;
+  --sidebar-bg: #101014;
+  --card-bg: #131317;
+  --card-border: #232329;
+  --border: #232329;
+
+  --text-primary: #f2f2f4;
+  --text-secondary: #8b8b93;
+  --text-muted: #5f5f68;
+
+  --accent: #989898;
+  --accent-dim: rgba(255, 255, 255, 0.06);
+
+  --status-draft: #7c7c8a;
+  --status-adjust-review: #f0a742;
+  --status-approved: #3ecf8e;
+  --status-closed: #ef4444;
+  --status-vacation: #3b82f6;
+
+  /* Cores de apoio usadas nas telas migradas dos protótipos HTML
+     (badges, tags, gráficos). Mantidas centralizadas aqui em vez de
+     redeclaradas em cada :root de cada página, como era no HTML puro. */
+  --input-bg: #0e0e12;
+  --input-border: #2a2a31;
+  --green: #22c55e;
+  --green-soft: #4ade80;
+  --red: #ef4444;
+  --red-soft: #f87171;
+  --blue: #3b82f6;
+  --blue-soft: #93c5fd;
+  --orange: #f59e0b;
+  --orange-soft: #fbbf24;
+  --purple: #8b5cf6;
+  --purple-soft: #c4b5fd;
+  --gray-dot: #6b6b76;
+
+  --font-display: "Manrope", "Noto Sans", "Segoe UI", Arial, sans-serif;
+}
+
+/* Cabeçalho padrão reutilizado por (quase) toda página interna */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.topbar h2 {
+  font-size: 26px;
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+.topbar p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #e4e4e7;
+  color: #131317;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: #f2f2f4;
+}
+
+.btn-outline {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  border-color: #3a3a44;
+}
+a.btn-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Lista que abre nos <select>: no Linux o navegador usa o tema do sistema
+   (fundo branco, outra fonte). Isso deixa a lista no tema escuro do site. */
+select option {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  margin-bottom: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+/* Navegadores não passam a fonte do body pra campos e botões por padrão. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* AVISO: marcação permanente de uma atividade (ex.: "Loja não abre" toda
+   segunda). Amarelo sólido pra não confundir com os status (o âmbar
+   translúcido já é "Em aprovação"). Campo `aviso` do Conteudo. */
+.tag.tag-aviso {
+  background: #facc15;
+  color: #1a1a1f;
+  font-weight: 700;
+}
+.card-aviso {
+  border-left: 3px solid #facc15 !important;
+}
+
+/* GrupoOpcoes (components/GrupoOpcoes.jsx) */
+.opcoes-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.opcao {
+  padding: 8px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+.opcao:hover {
+  border-color: #4a4a55;
+  color: var(--text-primary);
+}
+.opcao.ativa {
+  border-color: #d4d4d8;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+}
+.opcao:focus-visible {
+  outline: 2px solid var(--text-secondary);
+  outline-offset: 2px;
+}
+
+/* Botões só com ícone: centraliza o SVG */
+.icon-btn,
+.client-card-editar,
+.rail-acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mensagem de sucesso (par do .error-banner) */
+.ok-banner {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: var(--green-soft);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* Aviso de função esperando o backend (components/AguardandoBackend.jsx) */
+.aguardando-backend {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(96, 165, 250, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #93c5fd;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.aguardando-backend strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+.aguardando-backend span {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Contador de notificações não lidas no menu */
+.nav-contador {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Botão de ação destrutiva (apagar/excluir) */
+.btn-perigo {
+  background: #e5484d;
+  color: #fff;
+  border: 1px solid #e5484d;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-perigo:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Chegou aviso importante: sino balança e o número "pula" */
+@keyframes sino-balanca {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(18deg); }
+  30% { transform: rotate(-16deg); }
+  45% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  75% { transform: rotate(4deg); }
+}
+@keyframes contador-pula {
+  0% { transform: scale(0.6); }
+  45% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.sino-tocando {
+  transform-origin: 50% 10%;
+  animation: sino-balanca 1.1s ease-in-out;
+}
+.nav-contador.pulando {
+  animation: contador-pula 0.5s ease-out;
+  box-shadow: 0 0 0 4px rgba(229, 72, 77, 0.25);
+}
+.nav-bolinha {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f87171;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sino-tocando,
+  .nav-contador.pulando {
+    animation: none;
+  }
+}

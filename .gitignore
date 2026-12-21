@@ -1,0 +1,42 @@
+# Python / Django
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+db.sqlite3
+backend/media/
+backend/staticfiles/
+
+# Node / Vite
+node_modules/
+.vite/
+dist/
+build/
+
+# Variáveis de ambiente
+.env
+.env.local
+*.env
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Backups manuais (que você criou)
+*.bak
+*.backup
+
+# Arquivos de debug/auditoria que não vão pro repo
+projeto_completo.txt
+bloco*.txt
+.env.prod
+backups/

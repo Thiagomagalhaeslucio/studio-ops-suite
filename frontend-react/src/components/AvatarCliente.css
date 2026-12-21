@@ -1,0 +1,23 @@
+.avatar-cliente {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+/* Avatar + nome na mesma linha (Kanban, Calendário, Tabela e Agenda de Conteúdos) */
+.cliente-com-avatar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+}
+.cliente-com-avatar > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

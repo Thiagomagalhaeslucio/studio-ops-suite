@@ -1,0 +1,27 @@
+.desempenho-tabela-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+.desempenho-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.desempenho-tabela th,
+.desempenho-tabela td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.desempenho-tabela th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.desempenho-tabela tr:last-child td { border-bottom: none; }
+.desempenho-tabela tr.ativa td { background: rgba(255, 255, 255, 0.04); }
+.desempenho-alerta { color: #f87171; font-weight: 700; }
+.desempenho-tabela-wrap { margin-bottom: 24px; }

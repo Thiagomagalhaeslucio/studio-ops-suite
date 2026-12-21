@@ -1,0 +1,85 @@
+/* Migrado de frontend/src/pages/fila_edicao.html */
+.legend { display: flex; gap: 18px; margin-bottom: 24px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }
+.legend .item { display: flex; align-items: center; gap: 6px; }
+.legend .swatch { width: 8px; height: 8px; border-radius: 50%; }
+
+.client-group { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 18px; }
+.client-group-head { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+.client-group.aberto .client-group-head { margin-bottom: 18px; }
+.client-chevron { margin-left: auto; flex-shrink: 0; color: var(--text-muted); transition: transform .2s; }
+.client-group.aberto .client-chevron { transform: rotate(180deg); }
+.client-group-head:hover .client-chevron { color: var(--text-primary); }
+.client-group-head:focus-visible { outline: 2px solid var(--accent, #6366f1); outline-offset: 4px; border-radius: 8px; }
+.client-avatar { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; }
+.client-group-head strong { font-size: 16px; font-weight: 700; }
+.client-meta { font-size: 11.5px; color: var(--text-muted); }
+
+.video-list { display: flex; flex-direction: column; gap: 8px; }
+.video-row { display: flex; align-items: center; gap: 12px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+.video-row-icon { color: var(--text-muted); flex-shrink: 0; display: flex; }
+.video-name { flex: 1; font-size: 13.5px; font-weight: 500; min-width: 0; }
+.video-prazo { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+
+.status-pill { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; padding: 6px 12px; border-radius: 20px; cursor: pointer; white-space: nowrap; flex-shrink: 0; border: none; font-family: inherit; }
+.status-pill .sdot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* Texto do vídeo: nome + de qual captação veio + anotação */
+.video-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.video-info .video-name { flex: none; }
+.video-meta { font-size: 11.5px; color: var(--text-muted); }
+.video-meta:empty { display: none; }
+.video-nota { font-size: 12px; color: var(--text-secondary); white-space: pre-wrap; }
+.video-link { font-size: 12px; font-weight: 600; color: #60a5fa; text-decoration: none; width: fit-content; }
+.video-link:hover { text-decoration: underline; }
+
+/* Modal do admin: contexto da captação de origem */
+.fila-captacao-info {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.fila-captacao-info p { margin: 6px 0 0; white-space: pre-wrap; }
+.video-row .icon-btn { width: 30px; height: 30px; flex-shrink: 0; }
+
+/* Filtros da Fila */
+.fila-filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.fila-filtros select {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+}
+.status-pill:disabled { cursor: default; }
+
+/* Celular: a linha do vídeo quebra em duas (texto em cima; prazo, status e ✎ embaixo) */
+@media (max-width: 600px) {
+  .client-group { padding: 14px; }
+  .video-row { flex-wrap: wrap; row-gap: 10px; }
+  .video-row .video-info { flex: 1 1 calc(100% - 30px); }
+  .video-row .video-prazo { margin-right: auto; }
+  .video-row .status-pill { max-width: 100%; white-space: normal; text-align: left; }
+}
+
+/* Alternância Lista / Kanban */
+.fila-visao { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+.fila-visao button { background: transparent; color: inherit; border: 0; padding: 6px 14px; font-size: 13px; cursor: pointer; }
+.fila-visao button.ativo { background: var(--accent-dim); color: var(--text-primary); font-weight: 600; }
+
+.kanban-fila { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 12px; align-items: flex-start; }
+.kanban-col { flex: 0 0 260px; background: var(--card-bg, #131317); border: 1px solid var(--border); border-radius: 10px; min-height: 120px; }
+.kanban-col.sobre { outline: 2px dashed var(--accent); }
+.kanban-col-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 3px solid transparent; border-radius: 10px 10px 0 0; }
+.kanban-count { margin-left: auto; font-size: 12px; opacity: .7; }
+.kanban-cards { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+.kanban-card { display: flex; flex-direction: column; gap: 4px; background: var(--bg, #0b0b0e); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.kanban-card.arrastavel { cursor: grab; }
+.kanban-card-topo { display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
+.kanban-card-tema { font-weight: 600; font-size: 13px; word-break: break-word; }
+.kanban-vazio { font-size: 12px; opacity: .6; text-align: center; margin: 8px 0; }
+.kanban-col-head .sdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }

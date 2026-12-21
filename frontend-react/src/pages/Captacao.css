@@ -1,0 +1,687 @@
+/* Migrado de frontend/src/pages/relatorio_gravacao.html */
+.captacao-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1024px) {
+  .captacao-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.captacao-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 20px;
+}
+
+.captacao-rail-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+}
+
+.captacao-rail-card.muted {
+  opacity: 0.92;
+}
+
+.captacao-rail-card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.captacao-rail-card p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.captacao-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.captacao-rail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.captacao-rail-item.active {
+  border-color: #4a4a55;
+  color: var(--text-primary);
+}
+
+.rail-check {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.captacao-main {
+  min-width: 0;
+}
+
+.meta-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 900px) {
+  .meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.meta-field label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-bottom: 7px;
+}
+.meta-field input,
+.meta-field select {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  font-family: inherit;
+}
+.meta-field input:focus,
+.meta-field select:focus {
+  border-color: #4a4a55;
+}
+
+.checklist-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+.checklist-card-head h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.checklist-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.checklist-table-wrap {
+  overflow-x: auto;
+}
+.checklist-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+.checklist-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 0 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.checklist-table th.video-col {
+  min-width: 190px;
+}
+.checklist-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.checklist-table tr:last-child td {
+  border-bottom: none;
+}
+
+.video-name-input {
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 1px dashed transparent;
+  font-family: inherit;
+}
+.video-name-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.video-name-input:focus {
+  border-bottom-color: #3a3a44;
+}
+
+.check-pill {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0 auto;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
+}
+.check-pill svg {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+  color: #fff;
+}
+.check-pill.checked {
+  background: #e4e4e7;
+  border-color: #e4e4e7;
+}
+.check-pill.checked svg {
+  opacity: 1;
+  transform: scale(1);
+  color: #131317;
+}
+.check-pill.na {
+  background: #26262c;
+}
+.check-pill:hover {
+  border-color: #4a4a55;
+}
+
+.row-remove {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.row-remove:hover {
+  background: #1c1c22;
+  color: #f87171;
+}
+
+.add-row-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px dashed var(--border);
+  color: var(--text-secondary);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+  margin-top: 14px;
+  width: 100%;
+  justify-content: center;
+  font-family: inherit;
+}
+.add-row-btn:hover {
+  border-color: #3a3a44;
+  color: var(--text-primary);
+}
+
+.notes-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 26px;
+}
+.notes-card h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.notes-textarea {
+  width: 100%;
+  min-height: 100px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.actions-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.sessao-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.sessao-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.sessao-card-head strong {
+  font-size: 14px;
+}
+.sessao-card-head span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.sessao-itens {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* Status da sessão + ação de aprovação (ADM) */
+.sessao-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 4px 0 6px;
+}
+.sessao-status {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--text-secondary);
+}
+.sessao-status.aguardando_aprovacao {
+  background: color-mix(in srgb, var(--orange) 18%, transparent);
+  color: var(--orange);
+}
+.sessao-status.aprovada {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+  color: var(--green);
+}
+.sessao-aprovar {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.sessao-aprovar:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sessao-link {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Critérios editáveis na lateral: cada linha = [☑ nome] [✎] [✕] */
+.captacao-rail-item {
+  padding: 0 6px 0 0;
+  gap: 2px;
+}
+.rail-toggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 10px 12px;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.rail-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rail-input {
+  flex: 1;
+  min-width: 0;
+  margin: 5px 0 5px 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid #4a4a55;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  outline: none;
+}
+.rail-acao {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0;
+}
+.captacao-rail-item:hover .rail-acao,
+.rail-acao:focus-visible {
+  opacity: 1;
+}
+.rail-acao:hover {
+  background: var(--accent-dim);
+  color: var(--text-primary);
+}
+.rail-rodape {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.rail-restaurar {
+  color: var(--text-muted);
+}
+.captacao-rail-card .rail-nota {
+  margin: 8px 0 0;
+  font-size: 11px;
+}
+
+/* Colunas de critério dividem igualmente o espaço que sobra (table-layout:
+   fixed): com poucos critérios as caixinhas ficam espalhadas/centralizadas,
+   com muitos cada coluna tem no mínimo ~110px (o min-width da tabela é
+   calculado no JSX) e aparece rolagem lateral em vez de apertar. */
+.checklist-table {
+  table-layout: fixed;
+}
+.checklist-table th.video-col {
+  width: 260px;
+}
+.checklist-table th.criterio-col {
+  text-align: center;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.notes-card h3:has(+ .notes-ajuda) {
+  margin-bottom: 4px;
+}
+.notes-ajuda {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.rail-rodape {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.rail-rodape .link-btn {
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.sessao-link {
+  text-decoration: none;
+}
+.sessao-link:hover {
+  color: var(--text-primary);
+}
+
+/* Checks salvos de cada vídeo em "Captações recentes" */
+.sessao-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 4px 0 6px 12px;
+}
+.sessao-checks span {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+/* Modo edição (Admin corrigindo uma captação salva) */
+.edicao-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(96, 165, 250, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.edicao-banner strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.edicao-banner span {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+.sessao-editar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.sessao-editar:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: #4a4a55;
+}
+.sessao-editar:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.video-name-input[readonly] {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+.row-remove:disabled,
+.add-row-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sessao-filtros { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+.sessao-filtros button { background: transparent; color: inherit; border: 0; padding: 6px 14px; font-size: 13px; cursor: pointer; }
+.sessao-filtros button.ativo { background: var(--accent-dim); color: var(--text-primary); font-weight: 600; }
+
+/* Lista de captações salvas: cartão recolhível + tabela compacta com bolinhas */
+.sessao-barra { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sessao-barra .sessao-filtros { margin-bottom: 0; }
+.sessao-busca {
+  flex: 1; min-width: 220px; max-width: 420px;
+  background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text-primary); padding: 7px 12px; font-size: 13px;
+}
+.sessao-card-head { cursor: pointer; align-items: center; gap: 12px; margin-bottom: 8px; }
+.sessao-card-titulo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sessao-card-titulo strong { font-size: 14.5px; }
+.sessao-chevron { flex-shrink: 0; color: var(--text-muted); transition: transform 0.15s; }
+.sessao-card.aberta .sessao-chevron { transform: rotate(180deg); }
+.sessao-obs { margin: 6px 0 4px; font-size: 12.5px; color: var(--text-secondary); }
+.sessao-obs p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.sessao-ferramentas { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 0 8px; font-size: 12px; color: var(--text-secondary); }
+.sessao-so-pendencias { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.sessao-legenda { display: inline-flex; align-items: center; gap: 6px; }
+.sessao-legenda .bolinha { margin-left: 8px; }
+.sessao-legenda .bolinha:first-child { margin-left: 0; }
+.sessao-tabela-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+.sessao-tabela { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sessao-tabela th {
+  text-align: center; font-weight: 500; font-size: 11px; color: var(--text-muted);
+  padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.sessao-tabela td { text-align: center; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+.sessao-tabela tr:last-child td { border-bottom: 0; }
+.sessao-tabela .tema-col { text-align: left; min-width: 200px; }
+.sessao-tabela td.tema-col { font-weight: 700; color: #fff; font-size: 14.5px; }
+.bolinha {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; line-height: 1;
+}
+.bolinha.concluido { background: color-mix(in srgb, var(--green) 22%, transparent); color: var(--green); border: 1px solid var(--green); }
+.bolinha.nao_aplicavel { background: color-mix(in srgb, #ef4444 20%, transparent); color: #ef4444; border: 1px solid #ef4444; }
+.bolinha.pendente { background: color-mix(in srgb, #8b8b96 22%, transparent); color: #8b8b96; border: 1px solid #8b8b96; }
+
+/* Tablet: a tabela cabe na tela (cabeçalhos quebram em 2 linhas), alvos de toque maiores e tema fixo ao rolar */
+.sessao-tabela th { white-space: normal; line-height: 1.25; padding: 8px 6px; }
+.sessao-tabela td { padding: 8px 6px; }
+.sessao-tabela .tema-col { min-width: 150px; }
+.sessao-tabela td.tema-col, .sessao-tabela th.tema-col { position: sticky; left: 0; background: var(--card-bg); z-index: 1; padding-left: 12px; }
+@media (max-width: 1100px) {
+  .sessao-tabela th { font-size: 11.5px; }
+  .sessao-tabela td.tema-col { font-size: 15px; }
+}
+@media (pointer: coarse) {
+  .bolinha { width: 26px; height: 26px; font-size: 13px; }
+  .sessao-tabela td { padding: 9px 6px; }
+}
+
+/* Iniciar captação: botão, cronômetro flutuante e duração */
+.checklist-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.captacao-gravacao { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn-iniciar-captacao {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green);
+  border: 1px solid var(--green); border-radius: 10px; padding: 9px 16px;
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.btn-iniciar-captacao:hover { background: color-mix(in srgb, var(--green) 26%, transparent); }
+.captacao-gravando-nota { font-size: 12.5px; color: var(--text-secondary); }
+.captacao-duracao-chip {
+  font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+  background: var(--input-bg); border: 1px solid var(--border); color: var(--text-primary);
+}
+.captacao-cronometro {
+  position: fixed; top: 14px; right: 18px; z-index: 70;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 10px 8px 16px; border-radius: 14px;
+  background: var(--card-bg); border: 1px solid #ef4444;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+.captacao-cronometro strong { font-size: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.captacao-cronometro button {
+  background: #ef4444; color: #fff; border: 0; border-radius: 9px;
+  padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.captacao-cronometro-ponto { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; animation: captacao-pulsa 1.2s infinite; }
+@keyframes captacao-pulsa { 50% { opacity: 0.25; } }
+
+/* Pausar/continuar no cronômetro */
+.captacao-cronometro button.captacao-cron-pausa { background: transparent; color: var(--text-primary); border: 1px solid var(--border); }
+.captacao-cronometro button.captacao-cron-pausa:hover { border-color: #4a4a55; }
+.captacao-cronometro.pausado { border-color: var(--orange); }
+.captacao-cronometro.pausado .captacao-cronometro-ponto { background: var(--orange); animation: none; }
+.captacao-cronometro-estado { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--orange); }
+
+/* Celular/tablet: o cronômetro fica logo abaixo da barra com o logo (que precisa continuar visível) e cabe na largura */
+@media (max-width: 900px) {
+  .captacao-cronometro { top: 72px; left: 10px; right: 10px; gap: 8px; padding: 7px 7px 7px 12px; flex-wrap: wrap; justify-content: space-between; }
+  .captacao-cronometro strong { font-size: 18px; }
+  .captacao-cronometro button { flex: 1 1 auto; padding: 9px 11px; font-size: 12.5px; white-space: nowrap; }
+  .captacao-cronometro-estado { font-size: 10.5px; }
+}
+
+/* Formato do tema: só vídeo vai para a Fila de Edições */
+.checklist-table th.formato-col { width: 150px; text-align: center; }
+.formato-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.formato-toggle button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.formato-toggle button + button { border-left: 1px solid var(--border); }
+.formato-toggle button.ativo.video { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green); }
+.formato-toggle button.ativo.foto { background: color-mix(in srgb, #60a5fa 20%, transparent); color: #60a5fa; }
+.formato-toggle button:disabled { cursor: not-allowed; opacity: 0.6; }
+.checklist-table td:has(.formato-toggle) { text-align: center; }
+.selo-foto {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+  color: #60a5fa;
+  background: color-mix(in srgb, #60a5fa 18%, transparent);
+  border: 1px solid #60a5fa;
+}

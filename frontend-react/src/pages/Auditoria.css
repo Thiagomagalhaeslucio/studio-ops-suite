@@ -1,0 +1,114 @@
+.aud-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.aud-filtros input[type="search"],
+.aud-filtros select,
+.aud-periodo input {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+}
+.aud-filtros input[type="search"] {
+  min-width: 220px;
+  flex: 1;
+}
+.aud-periodo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.aud-periodo input {
+  width: 120px;
+}
+.aud-contagem {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+.aud-lista {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.aud-item + .aud-item {
+  border-top: 1px solid var(--border);
+}
+.aud-linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.aud-quando {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 110px;
+}
+.aud-acao {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.aud-texto {
+  flex: 1;
+  min-width: 220px;
+  color: var(--text-secondary);
+}
+.aud-texto strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.aud-tipo {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.aud-detalhes {
+  padding: 0 16px 14px;
+}
+.aud-diff {
+  border-collapse: collapse;
+  font-size: 12.5px;
+  width: 100%;
+  max-width: 640px;
+}
+.aud-diff th,
+.aud-diff td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.aud-diff th {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.aud-json {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+.aud-ip {
+  display: block;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.aud-mais {
+  margin-top: 14px;
+}

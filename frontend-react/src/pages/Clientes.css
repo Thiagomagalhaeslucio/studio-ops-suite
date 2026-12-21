@@ -1,0 +1,559 @@
+/* Migrado de frontend/src/pages/clientes.html */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 14px;
+  color: var(--text-muted);
+}
+.search-box input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  width: 100%;
+  font-family: inherit;
+}
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+.filter-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 12px;
+  color: var(--text-secondary);
+}
+.filter-box label {
+  font-size: 12px;
+}
+.filter-box select {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.client-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+@media (max-width: 640px) {
+  .client-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.client-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.client-card:hover {
+  border-color: #3a3a44;
+}
+.client-card-head {
+  height: 78px;
+  background: #1a1a1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.client-card-body {
+  padding: 16px 18px 18px;
+}
+.client-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+.client-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.client-name {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.badge-ativo {
+  font-size: 10.5px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  font-weight: 600;
+}
+.badge-inativo {
+  font-size: 10.5px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  font-weight: 600;
+}
+.client-category {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stat-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.stat-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.stat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Modal Novo Cliente */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+.modal-box {
+  width: 100%;
+  max-width: 700px;
+  background: #131317;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 26px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-close:hover {
+  background: #1c1c22;
+  color: var(--text-primary);
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 26px 0;
+  border-bottom: 1px solid var(--border);
+}
+.modal-tab {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: inherit;
+}
+.modal-tab.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom-color: #e4e4e7;
+}
+
+.modal-body {
+  padding: 24px 26px 4px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+}
+.form-field {
+  margin-bottom: 18px;
+}
+.form-field.full {
+  grid-column: 1 / -1;
+}
+.form-field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* Todo campo de digitar (não só text/email): o de URL do contrato ficava com o
+   quadrado branco padrão do navegador quando faltava o tipo na lista. */
+.form-field input:not([type="checkbox"]):not([type="radio"]):not([type="date"]),
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  font-family: inherit;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-muted);
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #4a4a55;
+}
+.form-field input:disabled,
+.form-field select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.form-field textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.network-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.network-row:last-child {
+  border-bottom: none;
+}
+.network-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.network-info {
+  flex: 1;
+}
+.network-info .n-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.network-info .n-desc {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.network-row input[type="text"] {
+  width: 220px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  outline: none;
+  font-family: inherit;
+}
+
+.visibility-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.visibility-option.selected {
+  border-color: #e4e4e7;
+  background: rgba(255, 255, 255, 0.05);
+}
+.radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #3a3a44;
+  flex-shrink: 0;
+  margin-top: 1px;
+  position: relative;
+}
+.visibility-option.selected .radio-dot {
+  border-color: #e4e4e7;
+}
+.visibility-option.selected .radio-dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #e4e4e7;
+}
+.visibility-text .v-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.visibility-text .v-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.helper-text {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin: -6px 0 18px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 26px 24px;
+}
+.btn-save {
+  background: #e4e4e7;
+  color: #131317;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-save:hover {
+  background: #f2f2f4;
+}
+.btn-save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* WhatsApp em lista (múltiplos números) — aba Básico do modal Novo Cliente */
+.icon-btn {
+  background: var(--card-bg, #131317);
+  border: 1px solid var(--border, #232329);
+  color: var(--text-secondary, #8b8b93);
+  border-radius: 6px;
+  width: 34px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  color: var(--text-primary, #f2f2f4);
+  border-color: var(--status-closed, #ef4444);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent, #989898);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 0;
+  text-align: left;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Botão ✎ de editar no card do cliente */
+.client-card-head {
+  position: relative;
+}
+.client-card-editar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.client-card:hover .client-card-editar,
+.client-card-editar:focus-visible {
+  opacity: 1;
+}
+.client-card-editar:hover {
+  color: var(--text-primary);
+}
+
+/* Aba Visualização: lista de usuários do modo "Personalizado" */
+.visibility-usuarios {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 12px 30px;
+}
+.visibility-usuario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Excluir cliente (ModalCliente) */
+.btn-excluir-cliente {
+  margin-right: auto;
+  background: transparent;
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-excluir-cliente:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.excluir-cliente {
+  margin: 0 24px 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.06);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.excluir-cliente strong {
+  color: var(--text-primary);
+  font-size: 13.5px;
+}
+.excluir-cliente input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.excluir-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Lixeira de clientes */
+.lixeira-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lixeira-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.lixeira-item div {
+  flex: 1;
+}
+.lixeira-item strong {
+  display: block;
+  font-size: 14px;
+}
+.lixeira-item span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 700px) {
+  .modal-tabs { overflow-x: auto; }
+  .modal-tab { white-space: nowrap; }
+}

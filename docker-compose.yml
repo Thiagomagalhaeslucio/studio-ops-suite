@@ -1,0 +1,21 @@
+# Sobe só o Postgres para desenvolvimento local. Escuta apenas em 127.0.0.1.
+# A senha vem do ambiente (DB_PASSWORD) e deve ser a mesma do backend/.env.
+#
+#   docker compose up -d
+
+services:
+  db:
+    image: postgres:16
+    container_name: lumen_studio_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-lumen_studio}
+      POSTGRES_USER: ${DB_USER:-lumen_studio}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lumen_studio}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - lumen_studio_pgdata:/var/lib/postgresql/data
+
+volumes:
+  lumen_studio_pgdata:

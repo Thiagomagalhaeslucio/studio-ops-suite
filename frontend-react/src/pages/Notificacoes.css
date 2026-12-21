@@ -1,0 +1,67 @@
+/* Migrado de frontend/src/pages/notificacoes.html */
+.filter-tabs { display: flex; gap: 6px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 4px; width: fit-content; margin-bottom: 26px; flex-wrap: wrap; }
+.filter-tab { display: flex; align-items: center; gap: 7px; padding: 8px 15px; font-size: 12.5px; border-radius: 7px; cursor: pointer; color: var(--text-secondary); background: none; border: none; font-family: inherit; }
+.filter-tab.active { background: #26262c; color: var(--text-primary); font-weight: 600; }
+.filter-tab .count { font-size: 10.5px; background: rgba(255,255,255,0.08); color: var(--text-secondary); padding: 1px 6px; border-radius: 20px; }
+.filter-tab.active .count { background: #e4e4e7; color: #131317; }
+
+.group-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 26px 0 12px; }
+.group-label:first-of-type { margin-top: 0; }
+
+.notif-list { display: flex; flex-direction: column; gap: 10px; }
+.notif-item { display: flex; align-items: flex-start; gap: 14px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; position: relative; }
+.notif-item:hover { border-color: #3a3a44; }
+.notif-item.unread { background: #16161b; }
+.notif-item.unread::before { content: ""; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: #e4e4e7; }
+
+.notif-icon { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.notif-icon.red { background: rgba(239,68,68,0.15); color: #f87171; }
+.notif-icon.orange { background: rgba(245,158,11,0.15); color: #fbbf24; }
+.notif-icon.purple { background: rgba(255,255,255,0.1); color: #f2f2f4; }
+.notif-icon.gray { background: #1c1c22; color: var(--text-secondary); border: 1px solid var(--border); }
+.notif-icon.green { background: rgba(34,197,94,0.15); color: #4ade80; }
+
+.notif-body { flex: 1; min-width: 0; }
+.notif-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.notif-title { font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+.notif-time { font-size: 11px; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+.notif-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+.notif-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-top: 8px; }
+.notif-tag.urgent { background: rgba(239,68,68,0.15); color: #f87171; }
+.notif-tag.soon { background: rgba(245,158,11,0.15); color: #fbbf24; }
+
+/* Itens clicáveis (agora são <button>) */
+button.notif-item { width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.notif-nota { font-size: 12px; color: var(--text-muted); margin: -12px 0 14px; }
+
+/* Tarefas */
+.tarefa-filtro { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 4px; cursor: pointer; }
+.tarefa-lista { display: flex; flex-direction: column; gap: 10px; }
+.tarefa-item { display: flex; align-items: flex-start; gap: 14px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tarefa-item.concluida .tarefa-titulo { color: var(--text-muted); text-decoration: line-through; }
+.tarefa-check { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #4a4a55; background: var(--input-bg); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #131317; }
+.tarefa-check:hover:not(:disabled) { border-color: #d4d4d8; }
+.tarefa-check.feita { background: #4ade80; border-color: #4ade80; }
+.tarefa-check:disabled { cursor: default; }
+.tarefa-corpo { flex: 1; min-width: 0; }
+.tarefa-titulo { font-size: 13.5px; font-weight: 600; }
+.tarefa-desc { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; white-space: pre-wrap; }
+.tarefa-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
+.tarefa-meta b { color: var(--text-secondary); font-weight: 600; }
+.tarefa-atrasada { color: #f87171; font-weight: 600; }
+.tarefa-acoes { display: flex; gap: 6px; }
+.tarefa-acoes .icon-btn { width: 28px; height: 28px; }
+
+/* Prioridade: barra com abas + preferência; atrasos agrupados */
+.notif-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.notif-barra .filter-tabs { margin-bottom: 0; }
+.notif-preferencia { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; }
+.notif-vazio { padding: 24px 0; }
+.notif-grupo-atrasos { margin-top: 18px; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; background: rgba(239, 68, 68, 0.04); }
+.notif-grupo-cabeca { width: 100%; display: flex; align-items: center; gap: 14px; padding: 13px 16px; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.notif-grupo-cabeca .notif-icon { width: 32px; height: 32px; }
+.notif-grupo-texto { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.notif-grupo-texto strong { font-size: 13.5px; }
+.notif-grupo-texto span { font-size: 12px; color: var(--text-muted); }
+.notif-grupo-seta { color: var(--text-muted); font-size: 14px; }
+.notif-grupo-lista { padding: 0 12px 12px; }
